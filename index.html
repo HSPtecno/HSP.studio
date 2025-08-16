@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HSP.studio — Creative Architecture & Interior</title>
+  <meta name="description" content="HSP.studio adalah studio desain arsitektur & interior berkelas internasional, menghadirkan solusi kreatif, elegan, dan inovatif untuk ruang Anda." />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#ffffff;--text:#1a1a1a;--sub:#666;--brand:#0f0f0f;--accent:#c9a646;--line:#ececec;--radius:14px;--shadow:0 16px 40px rgba(0,0,0,.08);--max:1200px}
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+    h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600;color:var(--brand)}
+    a{text-decoration:none;color:inherit;transition:.3s}
+    img{max-width:100%;display:block}
+    .nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);box-shadow:0 2px 14px rgba(0,0,0,.06)}
+    .nav__inner{max-width:var(--max);margin:auto;display:flex;align-items:center;justify-content:space-between;padding:18px 24px}
+    .brand{font-size:26px;font-weight:700;color:var(--brand);letter-spacing:1.5px}
+    .nav__links{display:flex;gap:32px;font-weight:500}
+    .nav__links a{color:var(--sub);position:relative}
+    .nav__links a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:2px;background:var(--accent);transition:.3s}
+    .nav__links a:hover{color:var(--brand)}
+    .nav__links a:hover::after{width:100%}
+    .menuBtn{display:none;border:none;background:transparent;font-size:24px;cursor:pointer}
+    .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 20px;background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.9)),url('https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1600&q=80') center/cover;animation:fadeIn 1.2s ease-in-out}
+    .hero h1{font-size:clamp(42px,6vw,76px);margin-bottom:22px;color:var(--brand)}
+    .hero p{max-width:760px;margin:0 auto 36px;font-size:19px;color:var(--sub)}
+    .btn{display:inline-block;padding:14px 32px;border-radius:50px;font-weight:600;transition:.3s;cursor:pointer;font-size:15px;letter-spacing:.5px}
+    .btn.primary{background:var(--brand);color:#fff}
+    .btn.secondary{border:2px solid var(--brand);color:var(--brand)}
+    .btn.tertiary{background:var(--accent);color:#fff}
+    .btn:hover{transform:translateY(-3px);opacity:.95}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    section{max-width:var(--max);margin:0 auto;padding:110px 20px}
+    .section__title{font-size:clamp(30px,3.5vw,46px);margin-bottom:10px;position:relative;display:inline-block}
+    .section__title::after{content:'';display:block;width:70px;height:4px;background:var(--accent);margin-top:10px;border-radius:2px}
+    .muted{color:var(--sub)}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;margin-top:24px}
+    .card{padding:32px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);transition:.3s;position:relative;overflow:hidden}
+    .card::before{content:'';position:absolute;top:0;left:0;width:0;height:4px;background:var(--accent);transition:.3s}
+    .card:hover::before{width:100%}
+    .card:hover{transform:translateY(-6px)}
+    .card h3{margin-bottom:10px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:24px}
+    .tile{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#fff;transition:.3s;cursor:pointer;position:relative}
+    .tile__img{aspect-ratio:4/3;background:#ddd;transition:.4s}
+    .tile:hover .tile__img{transform:scale(1.04)}
+    .tile__body{padding:16px;font-weight:500;font-size:16px;background:#fff;position:absolute;bottom:0;width:100%}
+    .quotes{background:#fafafa;padding:90px 20px;text-align:center;font-style:italic}
+    .quotes p{font-size:22px;max-width:800px;margin:0 auto;color:var(--brand)}
+    .quotes span{display:block;margin-top:16px;font-weight:600;color:var(--sub)}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;margin-top:18px}
+    .about img{border-radius:var(--radius);box-shadow:var(--shadow)}
+    .panel{padding:0 4px}
+    .process{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:24px}
+    .step{background:#fff;padding:26px;border-radius:var(--radius);box-shadow:var(--shadow);text-align:center;transition:.3s}
+    .step:hover{transform:translateY(-4px)}
+    .step h3{margin-bottom:8px;color:var(--accent)}
+    .stats-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:22px;margin-top:22px;text-align:center}
+    .stats-cards .stat{padding:26px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);transition:.3s}
+    .stats-cards .stat h3{font-size:30px;margin-bottom:8px;color:var(--accent)}
+    .stats-cards .stat p{color:var(--sub)}
+    .clients-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin-top:24px}
+    .client-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;text-align:center;transition:.3s;display:flex;flex-direction:column;align-items:center;gap:14px}
+    .client-card img{max-height:60px;opacity:.88;transition:.3s}
+    .client-card:hover{transform:translateY(-6px)}
+    .client-card:hover img{opacity:1;transform:scale(1.04)}
+    .client-card h4{font-size:17px;color:var(--brand)}
+    .client-card p{font-size:14px;color:var(--sub)}
+    .contact{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:18px}
+    form{display:grid;gap:14px}
+    input,textarea{padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius);font-size:15px}
+    textarea{min-height:150px}
+    .footer{background:#f8f8f8;border-top:1px solid var(--line);padding:36px 20px;text-align:center;color:var(--sub);margin-top:60px;font-size:15px}
+    @media(max-width:980px){.about,.contact{grid-template-columns:1fr}}
+    @media(max-width:768px){.nav__links{display:none;position:absolute;top:64px;right:16px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:12px;flex-direction:column;gap:14px}
+      .nav__links.show{display:flex}
+      .menuBtn{display:inline-block}}
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Navigasi utama">
+    <div class="nav__inner">
+      <a href="#home" class="brand" aria-label="Beranda HSP.studio">HSP.studio</a>
+      <button class="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <div class="nav__links" role="menu">
+        <a href="#services">Layanan</a>
+        <a href="#portfolio">Portofolio</a>
+        <a href="#process">Proses</a>
+        <a href="#stats">Statistik</a>
+        <a href="#clients">Klien</a>
+        <a href="#about">Tentang</a>
+        <a href="#contact">Kontak</a>
+      </div>
+    </div>
+  </nav>
+  <header id="home" class="hero">
+    <h1>Design Beyond Boundaries</h1>
+    <p>HSP.studio menghadirkan desain arsitektur & interior yang melebihi ekspektasi — modern, fungsional, dan berkarakter kuat.</p>
+    <div>
+      <a href="#portfolio" class="btn primary">Lihat Portofolio</a>
+      <a href="#contact" class="btn secondary">Konsultasi Gratis</a>
+    </div>
+  </header>
+  <section id="services">
+    <h2 class="section__title">Layanan Kami</h2>
+    <p class="muted">Solusi dari perencanaan hingga realisasi.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Arsitektur Signature</h3>
+        <p class="muted">Perencanaan arsitektur inovatif dengan fokus pada detail dan keabadian desain.</p>
+      </div>
+      <div class="card">
+        <h3>Interior Eksklusif</h3>
+        <p class="muted">Membentuk ruang dengan sentuhan luxury, selaras identitas unik setiap klien.</p>
+      </div>
+      <div class="card">
+        <h3>Project Management</h3>
+        <p class="muted">Pengelolaan konstruksi menyeluruh dengan kualitas prima dan tepat waktu.</p>
+      </div>
+    </div>
+  </section>
+  <section id="portfolio">
+    <h2 class="section__title">Portofolio</h2>
+    <p class="muted">Cuplikan karya terpilih.</p>
+    <div class="grid">
+      <div class="tile">
+        <div class="tile__img" style="background:url('https://images.unsplash.com/photo-1505691723518-36a5ac3be353?auto=format&fit=crop&w=1200&q=80') center/cover"></div>
+        <div class="tile__body">Residensial Modern</div>
+      </div>
+      <div class="tile">
+        <div class="tile__img" style="background:url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=80') center/cover"></div>
+        <div class="tile__body">Kantor Minimalis</div>
+      </div>
+      <div class="tile">
+        <div class="tile__img" style="background:url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80') center/cover"></div>
+        <div class="tile__body">Interior Kafe</div>
+      </div>
+    </div>
+  </section>
+  <section id="process">
+    <h2 class="section__title">Proses Desain</h2>
+    <p class="muted">Pendekatan yang jelas dan transparan.</p>
+    <div class="process">
+      <div class="step">
+        <h3>1. Konsultasi</h3>
+        <p class="muted">Memahami kebutuhan dan visi klien untuk memulai setiap proyek dengan arah yang tepat.</p>
+      </div>
+      <div class="step">
+        <h3>2. Konsep</h3>
+        <p class="muted">Menciptakan ide awal dan visualisasi yang mencerminkan identitas dan keinginan klien.</p>
+      </div>
+      <div class="step">
+        <h3>3. Pengembangan</h3>
+        <p class="muted">Mengubah konsep menjadi desain matang, lengkap dengan detail teknis dan estetika.</p>
+      </div>
+      <div class="step">
+        <h3>4. Realisasi</h3>
+        <p class="muted">Mengawasi pelaksanaan hingga proyek selesai dengan standar kualitas tertinggi.</p>
+      </div>
+    </div>
+  </section>
+  <section id="stats">
+    <h2 class="section__title">Statistik Studio</h2>
+    <p class="muted">Indikator kinerja utama.</p>
+    <div class="stats-cards">
+      <div class="stat"><h3>18+</h3><p>Bulan Berkarya</p></div>
+      <div class="stat"><h3>7</h3><p>Tim Profesional</p></div>
+      <div class="stat"><h3>35+</h3><p>Proyek Selesai</p></div>
+      <div class="stat"><h3>12</h3><p>Klien Korporat</p></div>
+    </div>
+    <div style="text-align:center;margin-top:24px">
+      <a href="#" class="btn tertiary">Lihat Company Profile</a>
+    </div>
+  </section>
+  <section id="clients">
+    <h2 class="section__title">Klien Korporat</h2>
+    <p class="muted">Kepercayaan berbagai industri.</p>
+    <div class="clients-grid">
+      <div class="client-card">
+        <img src="https://dummyimage.com/200x60/000/fff&text=Client+1" alt="Client 1">
+        <h4>Client 1</h4>
+        <p>Perusahaan Properti Terkemuka</p>
+      </div>
+      <div class="client-card">
+        <img src="https://dummyimage.com/200x60/000/fff&text=Client+2" alt="Client 2">
+        <h4>Client 2</h4>
+        <p>Brand Retail Premium</p>
+      </div>
+      <div class="client-card">
+        <img src="https://dummyimage.com/200x60/000/fff&text=Client+3" alt="Client 3">
+        <h4>Client 3</h4>
+        <p>Perusahaan Teknologi Inovatif</p>
+      </div>
+      <div class="client-card">
+        <img src="https://dummyimage.com/200x60/000/fff&text=Client+4" alt="Client 4">
+        <h4>Client 4</h4>
+        <p>Industri F&B Modern</p>
+      </div>
+    </div>
+  </section>
+  <section id="quotes" class="quotes">
+    <p>“Desain bukan hanya bagaimana sesuatu terlihat, tetapi bagaimana sesuatu bekerja.”</p>
+    <span>— Tim HSP.studio</span>
+  </section>
+  <section id="about">
+    <h2 class="section__title">Tentang Kami</h2>
+    <div class="about">
+      <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80" alt="Studio HSP">
+      <div class="panel">
+        <h3>Kami adalah HSP.studio</h3>
+        <p class="muted">Berbasis di Jakarta, HSP.studio merupakan tim arsitek dan desainer berpengalaman yang mengedepankan kreativitas, fungsionalitas, dan estetika. Setiap proyek lahir dari riset mendalam dan kolaborasi erat dengan klien untuk menciptakan karya yang relevan hari ini dan masa depan.</p>
+      </div>
+    </div>
+  </section>
+  <section id="contact">
+    <h2 class="section__title">Kontak</h2>
+    <div class="contact">
+      <form id="contactForm" novalidate>
+        <input type="text" name="nama" placeholder="Nama" aria-label="Nama" required>
+        <input type="email" name="email" placeholder="Email" aria-label="Email" required>
+        <textarea name="pesan" placeholder="Pesan" aria-label="Pesan" required></textarea>
+        <button type="submit" class="btn primary">Kirim Pesan</button>
+        <p id="formMsg" class="muted" role="status"></p>
+      </form>
+      <div>
+        <h3>Hubungi Kami</h3>
+        <p class="muted">+62 812-XXXX-XXXX<br>hello@hspstudio.com<br>Instagram <a href="#" aria-label="Instagram HSP.studio">@hsp.studio</a><br>Jakarta, Indonesia</p>
+      </div>
+    </div>
+  </section>
+  <footer class="footer">
+    <span>© <span id="year"></span> HSP.studio — All Rights Reserved.</span>
+  </footer>
+  <script>
+    const yearEl=document.getElementById('year');
+    if(yearEl){yearEl.textContent=new Date().getFullYear()}
+    const menuBtn=document.querySelector('.menuBtn');
+    const links=document.querySelector('.nav__links');
+    if(menuBtn&&links){menuBtn.addEventListener('click',()=>{const open=links.classList.toggle('show');menuBtn.setAttribute('aria-expanded',open)})}
+    const form=document.getElementById('contactForm');
+    const msg=document.getElementById('formMsg');
+    if(form&&msg){form.addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(form);const nama=(fd.get('nama')||'').toString().trim();const email=(fd.get('email')||'').toString().trim();const pesan=(fd.get('pesan')||'').toString().trim();if(!nama||!email||!pesan){msg.textContent='Lengkapi semua bidang.';return}msg.textContent='Terima kasih! Pesan Anda berhasil terkirim.';form.reset()})}
+  </script>
+</body>
+</html>
